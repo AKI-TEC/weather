@@ -10,19 +10,79 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="weather-fx" id="weather-fx" aria-hidden="true">
+    <canvas id="fx-canvas"></canvas>
+    <div class="fx-sun"></div>
+    <div class="fx-moon"></div>
+    <div class="fx-stars"></div>
+    <div class="fx-clouds">
+      <span class="cloud cloud--1"></span>
+      <span class="cloud cloud--2"></span>
+      <span class="cloud cloud--3"></span>
+    </div>
+    <div class="fx-fog"></div>
+    <div class="fx-flash"></div>
+  </div>
+
   <main class="app-shell">
     <section class="hero">
       <div class="hero__copy">
+        <p class="brand"><span class="brand__mark">⛅</span> Weather Now</p>
         <p class="eyebrow">Live weather lookup</p>
-        <h1>See today’s temperature for any location.</h1>
-        <p class="lede">Type a city, town, or region and get the current temperature plus today’s high, low, and conditions.</p>
+        <h1>See today’s temperature for <span class="gradient-text">any location.</span></h1>
+        <p class="lede">Pick a country and city, or type a place directly, to get current conditions, a multi-day forecast, and live sky effects.</p>
       </div>
 
       <form class="search-card" id="weather-form">
         <label class="sr-only" for="location-input">Location</label>
-        <input id="location-input" name="location" type="text" placeholder="Enter a city or place" autocomplete="off" required />
-        <button type="submit">Check weather</button>
+        <div class="input-wrap">
+          <span class="input-icon" aria-hidden="true">🔍</span>
+          <input id="location-input" name="location" type="text" placeholder="Enter a city or place" autocomplete="off" required />
+        </div>
+        <button type="submit"><span>Check weather</span></button>
+        <button type="button" id="locate-btn" title="Use my current location" aria-label="Use my current location">📍</button>
       </form>
+
+      <div class="filters" id="filters">
+        <div class="filter-field">
+          <label for="country-select">Country</label>
+          <select id="country-select">
+            <option value="">Any country</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="city-select">City</label>
+          <select id="city-select" disabled>
+            <option value="">Choose a country</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="units-select">Units</label>
+          <select id="units-select">
+            <option value="c">Celsius (°C)</option>
+            <option value="f">Fahrenheit (°F)</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="range-select">Forecast range</label>
+          <select id="range-select">
+            <option value="1">Today only</option>
+            <option value="3" selected>3-day</option>
+            <option value="7">7-day</option>
+          </select>
+        </div>
+
+        <label class="filter-switch" for="aqi-toggle">
+          <span class="filter-switch__label">Air quality</span>
+          <span class="switch">
+            <input type="checkbox" id="aqi-toggle" />
+            <span class="switch__track"><span class="switch__thumb"></span></span>
+          </span>
+        </label>
+      </div>
     </section>
 
     <section class="results-panel" aria-live="polite">
@@ -45,7 +105,7 @@
             <img id="weather-icon" alt="Weather icon" />
             <div>
               <p class="temperature-card__label">Current temperature</p>
-              <div class="temperature-value"><span id="current-temp"></span><span>°C</span></div>
+              <div class="temperature-value"><span id="current-temp"></span><span id="temp-unit">°C</span></div>
             </div>
           </div>
 
@@ -54,21 +114,45 @@
 
         <div class="stats-grid">
           <article>
+            <span class="stat-icon">📈</span>
             <span>Today high</span>
             <strong id="max-temp"></strong>
           </article>
           <article>
+            <span class="stat-icon">📉</span>
             <span>Today low</span>
             <strong id="min-temp"></strong>
           </article>
           <article>
+            <span class="stat-icon">🌡️</span>
             <span>Feels like</span>
             <strong id="feels-like"></strong>
           </article>
           <article>
+            <span class="stat-icon">💧</span>
             <span>Humidity</span>
             <strong id="humidity"></strong>
           </article>
+          <article>
+            <span class="stat-icon">🌬️</span>
+            <span>Wind</span>
+            <strong id="wind"></strong>
+          </article>
+          <article>
+            <span class="stat-icon">🔆</span>
+            <span>UV index</span>
+            <strong id="uv"></strong>
+          </article>
+        </div>
+
+        <div class="forecast-list hidden" id="forecast-list"></div>
+
+        <div class="aqi-card hidden" id="aqi-card">
+          <p class="aqi-card__label">Air quality (US EPA index)</p>
+          <div class="aqi-card__body">
+            <strong id="aqi-index"></strong>
+            <span id="aqi-detail"></span>
+          </div>
         </div>
       </div>
 
