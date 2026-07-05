@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather Now</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero">
+      <div class="hero__copy">
+        <p class="eyebrow">Live weather lookup</p>
+        <h1>See today’s temperature for any location.</h1>
+        <p class="lede">Type a city, town, or region and get the current temperature plus today’s high, low, and conditions.</p>
+      </div>
+
+      <form class="search-card" id="weather-form">
+        <label class="sr-only" for="location-input">Location</label>
+        <input id="location-input" name="location" type="text" placeholder="Enter a city or place" autocomplete="off" required />
+        <button type="submit">Check weather</button>
+      </form>
+    </section>
+
+    <section class="results-panel" aria-live="polite">
+      <div class="results-panel__empty" id="empty-state">
+        <h2>Waiting for a location</h2>
+        <p>Search for a place to see today’s temperature instantly.</p>
+      </div>
+
+      <div class="results-panel__content hidden" id="results-content">
+        <div class="location-row">
+          <div>
+            <p class="location-row__label">Location</p>
+            <h2 id="place-name"></h2>
+          </div>
+          <div class="badge" id="updated-at"></div>
+        </div>
+
+        <div class="temperature-card">
+          <div class="temperature-card__main">
+            <img id="weather-icon" alt="Weather icon" />
+            <div>
+              <p class="temperature-card__label">Current temperature</p>
+              <div class="temperature-value"><span id="current-temp"></span><span>°C</span></div>
+            </div>
+          </div>
+
+          <p class="condition" id="condition-text"></p>
+        </div>
+
+        <div class="stats-grid">
+          <article>
+            <span>Today high</span>
+            <strong id="max-temp"></strong>
+          </article>
+          <article>
+            <span>Today low</span>
+            <strong id="min-temp"></strong>
+          </article>
+          <article>
+            <span>Feels like</span>
+            <strong id="feels-like"></strong>
+          </article>
+          <article>
+            <span>Humidity</span>
+            <strong id="humidity"></strong>
+          </article>
+        </div>
+      </div>
+
+      <p class="error-message hidden" id="error-message"></p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

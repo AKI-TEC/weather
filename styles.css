@@ -1,0 +1,280 @@
+:root {
+  color-scheme: dark;
+  --bg: #07111f;
+  --bg-accent: #11263f;
+  --surface: rgba(10, 18, 32, 0.82);
+  --surface-border: rgba(184, 210, 255, 0.14);
+  --text: #eff5ff;
+  --muted: #9cb0cb;
+  --accent: #ffb84d;
+  --accent-2: #62d2ff;
+  --shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(98, 210, 255, 0.22), transparent 35%),
+    radial-gradient(circle at right 20%, rgba(255, 184, 77, 0.16), transparent 30%),
+    linear-gradient(180deg, #050b15 0%, var(--bg) 100%);
+}
+
+.app-shell {
+  width: min(1100px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0 56px;
+}
+
+.hero {
+  display: grid;
+  gap: 20px;
+  padding: 28px;
+  margin-bottom: 24px;
+  border: 1px solid var(--surface-border);
+  border-radius: 28px;
+  background: linear-gradient(135deg, rgba(17, 38, 63, 0.82), rgba(7, 17, 31, 0.88));
+  box-shadow: var(--shadow);
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--accent-2);
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 5vw, 4.4rem);
+  line-height: 0.96;
+  max-width: 12ch;
+}
+
+.lede {
+  margin: 16px 0 0;
+  max-width: 58ch;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.search-card {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+}
+
+.search-card input {
+  flex: 1 1 280px;
+  min-width: 0;
+  padding: 16px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  background: rgba(3, 8, 16, 0.6);
+  color: var(--text);
+  font: inherit;
+}
+
+.search-card input::placeholder {
+  color: #70829d;
+}
+
+.search-card button {
+  padding: 16px 20px;
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--accent), #ff8a4d);
+  color: #1a1206;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.search-card button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.03);
+}
+
+.results-panel {
+  min-height: 280px;
+  padding: 28px;
+  border-radius: 28px;
+  border: 1px solid var(--surface-border);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.results-panel__empty {
+  display: grid;
+  place-items: center;
+  min-height: 220px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.results-panel__empty h2,
+.results-panel__content h2 {
+  margin: 0;
+}
+
+.results-panel__empty p {
+  margin: 10px 0 0;
+}
+
+.location-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: end;
+  margin-bottom: 20px;
+}
+
+.location-row__label,
+.temperature-card__label {
+  margin: 0 0 6px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+}
+
+.badge {
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--accent-2);
+  font-size: 0.9rem;
+}
+
+.temperature-card {
+  padding: 22px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(98, 210, 255, 0.12), rgba(255, 184, 77, 0.12));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.temperature-card__main {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.temperature-card__main img {
+  width: 88px;
+  height: 88px;
+}
+
+.temperature-value {
+  display: flex;
+  align-items: start;
+  gap: 4px;
+  font-size: clamp(3rem, 7vw, 5.4rem);
+  line-height: 0.9;
+  font-weight: 700;
+}
+
+.condition {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.stats-grid article {
+  padding: 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.stats-grid span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+
+.stats-grid strong {
+  font-size: 1.3rem;
+}
+
+.error-message {
+  margin: 18px 0 0;
+  color: #ffb4b4;
+}
+
+.hidden {
+  display: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    width: min(100% - 20px, 1100px);
+    padding-top: 16px;
+  }
+
+  .hero,
+  .results-panel {
+    padding: 20px;
+    border-radius: 22px;
+  }
+
+  .location-row,
+  .temperature-card__main {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .hero h1 {
+    max-width: 100%;
+  }
+
+  .search-card button,
+  .search-card input {
+    width: 100%;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
